@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 156" role="img" aria-label="Five saves of a script on a line. One broke everything, the next goes back to the version before it.">
+  <style>
+    text { font: 500 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; fill: #7a808b; text-anchor: middle }
+    .line { fill: none; stroke: #7a808b; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 1; animation: 10s cubic-bezier(.6, 0, .2, 1) infinite }
+    .bad { stroke: #e5534b }
+    .good { stroke: #5b86f7 }
+    circle { transform-box: fill-box; transform-origin: center }
+    .dot { fill: #7a808b }
+    .dot, text { animation: 10s cubic-bezier(.2, .9, .3, 1.2) infinite }
+    .all { animation: all 10s linear infinite }
+    @keyframes all { 0%, 95% { opacity: 1 } 99%, 100% { opacity: 0 } }
+    @keyframes l1 { 0%, 4% { stroke-dashoffset: 1 } 12%, 100% { stroke-dashoffset: 0 } }
+    @keyframes l2 { 0%, 15% { stroke-dashoffset: 1 } 23%, 100% { stroke-dashoffset: 0 } }
+    @keyframes l3 { 0%, 27% { stroke-dashoffset: 1; opacity: 1 } 35%, 45% { stroke-dashoffset: 0; opacity: 1 } 54%, 100% { stroke-dashoffset: 0; opacity: .35 } }
+    @keyframes l4 { 0%, 55% { stroke-dashoffset: 1 } 66%, 100% { stroke-dashoffset: 0 } }
+    @keyframes d1 { 0% { transform: scale(0) } 4%, 100% { transform: scale(1) } }
+    @keyframes d2 { 0%, 11% { transform: scale(0) } 15%, 100% { transform: scale(1) } }
+    @keyframes d3 { 0%, 22% { transform: scale(0) } 26%, 100% { transform: scale(1) } }
+    @keyframes d4 { 0%, 34% { transform: scale(0) } 38%, 100% { transform: scale(1) } }
+    @keyframes d5 { 0%, 65% { transform: scale(0) } 70%, 100% { transform: scale(1) } }
+    @keyframes t1 { 0%, 1% { opacity: 0 } 6%, 100% { opacity: 1 } }
+    @keyframes t2 { 0%, 12% { opacity: 0 } 17%, 100% { opacity: 1 } }
+    @keyframes t3 { 0%, 23% { opacity: 0 } 28%, 100% { opacity: 1 } }
+    @keyframes t4 { 0%, 35% { opacity: 0 } 39%, 100% { opacity: 1 } }
+    @keyframes t5 { 0%, 66% { opacity: 0 } 72%, 100% { opacity: 1 } }
+    @keyframes ring { 0%, 67% { transform: scale(1); opacity: 0 } 68% { opacity: .7 } 80%, 100% { transform: scale(3.4); opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) {
+      .line, .dot, .all, .ring, text { animation: none !important }
+      .l3 { opacity: .35 }
+      .walker, .ring { display: none }
+    }
+  </style>
+  <g class="all">
+    <path class="line" style="animation-name:l1" pathLength="1" d="M70 46H225"/>
+    <path class="line" style="animation-name:l2" pathLength="1" d="M225 46H380"/>
+    <path class="line bad l3" style="animation-name:l3" pathLength="1" d="M380 46C445 46 445 100 510 100"/>
+    <path class="line good" style="animation-name:l4" pathLength="1" d="M380 46H670"/>
+    <circle class="dot" style="animation-name:d1" cx="70" cy="46" r="6"/>
+    <circle class="dot" style="animation-name:d2" cx="225" cy="46" r="6"/>
+    <circle class="dot" style="animation-name:d3" cx="380" cy="46" r="6"/>
+    <circle class="dot" style="animation-name:d4;fill:#e5534b" cx="510" cy="100" r="6"/>
+    <circle class="ring" style="animation:ring 10s cubic-bezier(.2,.7,.3,1) infinite;opacity:0" cx="670" cy="46" r="7" fill="none" stroke="#5b86f7" stroke-width="1.5"/>
+    <circle class="dot" style="animation-name:d5;fill:#5b86f7" cx="670" cy="46" r="7"/>
+    <circle class="walker" r="3.5" fill="#fff" stroke="#5b86f7" stroke-width="2.5">
+      <animateMotion dur="10s" repeatCount="indefinite" calcMode="spline" path="M70 46H380C445 46 445 100 510 100C445 100 445 46 380 46H670"
+        keyPoints="0;0;.1744;.1744;.3487;.3487;.5112;.5112;.6738;.6738;1;1" keyTimes="0;.04;.12;.15;.23;.27;.35;.45;.54;.55;.66;1"
+        keySplines="0 0 1 1;.6 0 .2 1;0 0 1 1;.6 0 .2 1;0 0 1 1;.6 0 .2 1;0 0 1 1;.6 0 .2 1;0 0 1 1;.6 0 .2 1;0 0 1 1"/>
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;.04;.65;.68;1"/>
+    </circle>
+    <text style="animation-name:t1" x="70" y="80">first version</text>
+    <text style="animation-name:t2" x="225" y="80">teleport menu</text>
+    <text style="animation-name:t3" x="380" y="80">faster farm</text>
+    <text style="animation-name:t4;fill:#e5534b" x="510" y="134">broke everything</text>
+    <text style="animation-name:t5;fill:#5b86f7" x="670" y="80">faster farm, again</text>
+  </g>
+</svg>
